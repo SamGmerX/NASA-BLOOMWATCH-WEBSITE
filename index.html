@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BloomWatch - NASA Space Apps Challenge - Plant Bloom Monitoring System for Farmers">
+    <meta name="keywords" content="NASA, Space Apps, Agriculture, Bloom Detection, Farmers, Satellite Data">
+    <title>BloomWatch - NASA Space Apps Challenge</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles/style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    
+    <!-- PWA Support -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="BloomWatch - NASA Space Apps Challenge">
+    <meta property="og:description" content="Monitor plant blooming events and maximize crop yield using NASA satellite data">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="images/logo.png">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🌱</span>
+                    <h1>BloomWatch</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#crops">Crops</a></li>
+                        <li><a href="#dashboard">Dashboard</a></li>
+                        <li><a href="#resources">Resources</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </nav>
+                <div class="mobile-menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Maximize Crop Yield with NASA Satellite Data</h2>
+                <p>BloomWatch helps farmers detect plant blooming events and optimize production using NASA's Earth observation data and agricultural insights.</p>
+                <div class="hero-buttons">
+                    <a href="#dashboard" class="btn btn-primary">View Dashboard</a>
+                    <a href="#about" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="placeholder-image">Satellite View</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Key Features</h2>
+                <p>Our platform leverages NASA data to provide actionable insights for farmers worldwide</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📡</div>
+                    <h3>Bloom Detection</h3>
+                    <p>Monitor and detect plant blooming events using satellite imagery and remote sensing data to optimize harvest timing.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🐛</div>
+                    <h3>Pest & Disease Alerts</h3>
+                    <p>Receive early warnings about potential pest infestations and diseases that could affect your crop yield.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Yield Prediction</h3>
+                    <p>Accurate yield forecasts based on plant health, weather patterns, and historical data to help with planning.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3>Global Coverage</h3>
+                    <p>Adapted for different agricultural systems across countries with localized recommendations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Crops Section -->
+    <section id="crops" class="crops-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Supported Crops</h2>
+                <p>Our system is optimized for various vegetables and fruits with specific bloom monitoring</p>
+            </div>
+            <div class="crops-grid">
+                <div class="crop-card" data-crop="tomato">
+                    <div class="crop-icon">🍅</div>
+                    <h3>Tomato</h3>
+                    <p>Optimal bloom period: 40-50 days after planting</p>
+                    <div class="crop-status" id="tomato-status">Loading...</div>
+                </div>
+                <div class="crop-card" data-crop="brinjal">
+                    <div class="crop-icon">🍆</div>
+                    <h3>Brinjal</h3>
+                    <p>Flowering begins 40-50 days after transplanting</p>
+                    <div class="crop-status" id="brinjal-status">Loading...</div>
+                </div>
+                <div class="crop-card" data-crop="pepper">
+                    <div class="crop-icon">🌶️</div>
+                    <h3>Bell Pepper</h3>
+                    <p>First blooms appear 50-60 days after planting</p>
+                    <div class="crop-status" id="pepper-status">Loading...</div>
+                </div>
+                <div class="crop-card" data-crop="cucumber">
+                    <div class="crop-icon">🥒</div>
+                    <h3>Cucumber</h3>
+                    <p>Flowering starts 35-45 days after sowing</p>
+                    <div class="crop-status" id="cucumber-status">Loading...</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="dashboard-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Farmer Dashboard</h2>
+                <p>Monitor your crops and receive personalized recommendations</p>
+            </div>
+            <div class="dashboard-container">
+                <div class="controls-panel">
+                    <h3>Farm Configuration</h3>
+                    <div class="control-group">
+                        <label for="country">Country/Region</label>
+                        <select id="country">
+                            <option value="india">India</option>
+                            <option value="usa">United States</option>
+                            <option value="brazil">Brazil</option>
+                            <option value="nigeria">Nigeria</option>
+                            <option value="china">China</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="crop">Crop Type</label>
+                        <select id="crop">
+                            <option value="tomato">Tomato</option>
+                            <option value="brinjal">Brinjal</option>
+                            <option value="pepper">Bell Pepper</option>
+                            <option value="cucumber">Cucumber</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="planting-date">Planting Date</label>
+                        <input type="date" id="planting-date">
+                    </div>
+                    <div class="control-group">
+                        <label for="area">Farm Area (acres)</label>
+                        <input type="number" id="area" min="1" max="1000" value="10">
+                    </div>
+                    <button id="analyze-btn" class="btn btn-primary">Analyze My Farm</button>
+                </div>
+                
+                <div class="results-panel">
+                    <div class="results-header">
+                        <h3>Analysis Results</h3>
+                        <div class="last-updated" id="last-updated"></div>
+                    </div>
+                    
+                    <div class="results-content">
+                        <div class="growth-stage">
+                            <h4>Current Growth Stage</h4>
+                            <div class="stage-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="growth-progress"></div>
+                                </div>
+                                <span class="stage-text" id="stage-text">Seedling</span>
+                            </div>
+                        </div>
+                        
+                        <div class="alerts-container">
+                            <h4>Alerts & Recommendations</h4>
+                            <div id="alerts-list">
+                                <!-- Alerts will be populated by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <div class="weather-data">
+                            <h4>Weather Conditions</h4>
+                            <div class="weather-grid" id="weather-grid">
+                                <!-- Weather data will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NASA Resources Section -->
+    <section id="resources" class="resources-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>NASA Data Resources</h2>
+                <p>Access the satellite data and tools that power our analysis</p>
+            </div>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <h3>Landsat Program</h3>
+                    <p>NASA's Landsat satellites provide moderate-resolution imagery of Earth's surface, essential for monitoring vegetation health.</p>
+                    <a href="https://landsat.gsfc.nasa.gov/" target="_blank" class="resource-link">Access Data →</a>
+                </div>
+                <div class="resource-card">
+                    <h3>MODIS</h3>
+                    <p>The Moderate Resolution Imaging Spectroradiometer provides daily global coverage, perfect for tracking vegetation changes.</p>
+                    <a href="https://modis.gsfc.nasa.gov/" target="_blank" class="resource-link">Access Data →</a>
+                </div>
+                <div class="resource-card">
+                    <h3>VIIRS</h3>
+                    <p>The Visible Infrared Imaging Radiometer Suite offers advanced capabilities for monitoring vegetation and detecting blooms.</p>
+                    <a href="https://viirsland.gsfc.nasa.gov/" target="_blank" class="resource-link">Access Data →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About BloomWatch</h2>
+                    <p>BloomWatch is a project developed for the NASA Space Apps Challenge 2023, focusing on helping farmers maximize crop production through advanced bloom detection technology.</p>
+                    <p>By leveraging NASA's satellite data and Earth observation systems, we provide real-time insights into plant growth stages, pest risks, and optimal harvest times.</p>
+                    <div class="tech-stack">
+                        <h3>Technologies Used</h3>
+                        <div class="tech-tags">
+                            <span class="tech-tag">NASA Satellite Data</span>
+                            <span class="tech-tag">Remote Sensing</span>
+                            <span class="tech-tag">NDVI Analysis</span>
+                            <span class="tech-tag">Machine Learning</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="placeholder-image">NASA Data Visualization</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>BloomWatch</h3>
+                    <p>Helping farmers maximize crop yield through NASA satellite data and bloom detection technology.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#crops">Crops</a></li>
+                        <li><a href="#dashboard">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>NASA Resources</h3>
+                    <ul>
+                        <li><a href="https://spaceappschallenge.org/" target="_blank">NASA Space Apps</a></li>
+                        <li><a href="https://earthdata.nasa.gov/" target="_blank">NASA EarthData</a></li>
+                        <li><a href="https://appliedsciences.nasa.gov/" target="_blank">NASA Applied Sciences</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>For questions about this project:</p>
+                    <p>Email: bloomwatch@nasa-apps.example</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 BloomWatch - NASA Space Apps Challenge. This project is for educational and demonstration purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="scripts/app.js"></script>
+</body>
+</html>
